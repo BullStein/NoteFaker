@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Substituidor Universal</title>
+    <style>
+        body {
+            width: 400px;
+            padding: 15px;
+            font-family: Arial, sans-serif;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        
+        .regra {
+            display: flex;
+            align-items: center;
+            margin: 8px 0;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background: #f9f9f9;
+        }
+        
+        .regra-inputs {
+            flex: 1;
+            display: flex;
+            align-items: center;
+        }
+        
+        .regra input {
+            flex: 1;
+            margin: 0 5px;
+            padding: 6px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+        }
+        
+        .btn-remover {
+            background: #ff4444;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            padding: 5px 10px;
+            cursor: pointer;
+            margin-left: 5px;
+        }
+        
+        .btn-remover:hover {
+            background: #cc0000;
+        }
+        
+        .botoes {
+            margin-top: 15px;
+        }
+        
+        button {
+            padding: 8px 12px;
+            margin: 5px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        #adicionarRegra {
+            background: #4CAF50;
+            color: white;
+            width: calc(100% - 10px);
+        }
+        
+        #adicionarRegra:hover {
+            background: #45a049;
+        }
+        
+        #substituir {
+            background: #2196F3;
+            color: white;
+            flex: 2;
+        }
+        
+        #substituir:hover {
+            background: #0b7dda;
+        }
+        
+        #resetar {
+            background: #ff9800;
+            color: white;
+            flex: 1;
+        }
+        
+        #resetar:hover {
+            background: #e68900;
+        }
+        
+        .botoes-acao {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .controles {
+            margin: 10px 0;
+        }
+        
+        label {
+            display: block;
+            margin: 5px 0;
+            font-size: 14px;
+        }
+        
+        .salvar-container {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h3>🔄 Substituidor Universal</h3>
+        <p>Substitua qualquer texto, número ou caractere</p>
+    </div>
+
+    <div class="controles">
+        <label>
+            <input type="checkbox" id="substituirInputs" checked>
+            Substituir em campos de input
+        </label>
+        <label>
+            <input type="checkbox" id="substituirPlaceholders" checked>
+            Substituir em placeholders
+        </label>
+        <label>
+            <input type="checkbox" id="substituirAtributos" checked>
+            Substituir em atributos (title, alt, etc)
+        </label>
+    </div>
+
+    <div id="regrasContainer">
+        <!-- Regras serão adicionadas aqui dinamicamente -->
+    </div>
+
+    <button id="adicionarRegra">➕ Adicionar Nova Regra</button>
+
+    <div class="botoes">
+        <div class="botoes-acao">
+            <button id="substituir">🎯 Aplicar Substituições</button>
+            <button id="resetar">🔄 Resetar</button>
+        </div>
+    </div>
+
+    <div class="salvar-container">
+        <button id="salvarRegras">💾 Salvar Regras</button>
+        <button id="carregarRegras">📂 Carregar Regras</button>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
