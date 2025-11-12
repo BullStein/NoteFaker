@@ -3,159 +3,328 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Substituidor Universal</title>
+    <title>Substituidor Persistente</title>
     <style>
         body {
-            width: 400px;
-            padding: 15px;
-            font-family: Arial, sans-serif;
+            width: 450px;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            margin: 0;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
         
         .header {
             text-align: center;
-            margin-bottom: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .header h3 {
+            margin: 0 0 8px 0;
+            color: #2c3e50;
+            font-size: 18px;
+        }
+        
+        .header p {
+            margin: 0;
+            color: #7f8c8d;
+            font-size: 13px;
         }
         
         .regra {
             display: flex;
             align-items: center;
-            margin: 8px 0;
-            padding: 8px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            background: #f9f9f9;
+            margin: 12px 0;
+            padding: 12px;
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            background: #fafafa;
+            transition: all 0.3s ease;
+        }
+        
+        .regra:hover {
+            border-color: #3498db;
+            background: #f0f8ff;
         }
         
         .regra-inputs {
             flex: 1;
             display: flex;
             align-items: center;
+            gap: 10px;
         }
         
         .regra input {
             flex: 1;
-            margin: 0 5px;
-            padding: 6px;
-            border: 1px solid #ccc;
-            border-radius: 3px;
+            padding: 8px 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+        
+        .regra input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+        
+        .regra input::placeholder {
+            color: #bbb;
+        }
+        
+        .seta {
+            color: #7f8c8d;
+            font-weight: bold;
+            font-size: 16px;
         }
         
         .btn-remover {
-            background: #ff4444;
+            background: #e74c3c;
             color: white;
             border: none;
-            border-radius: 3px;
-            padding: 5px 10px;
+            border-radius: 6px;
+            padding: 6px 12px;
             cursor: pointer;
-            margin-left: 5px;
+            margin-left: 10px;
+            transition: all 0.3s ease;
+            font-size: 12px;
         }
         
         .btn-remover:hover {
-            background: #cc0000;
-        }
-        
-        .botoes {
-            margin-top: 15px;
-        }
-        
-        button {
-            padding: 8px 12px;
-            margin: 5px;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 14px;
+            background: #c0392b;
+            transform: scale(1.05);
         }
         
         #adicionarRegra {
-            background: #4CAF50;
+            background: #27ae60;
             color: white;
-            width: calc(100% - 10px);
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            width: 100%;
+            margin: 15px 0;
+            transition: all 0.3s ease;
         }
         
         #adicionarRegra:hover {
-            background: #45a049;
-        }
-        
-        #substituir {
-            background: #2196F3;
-            color: white;
-            flex: 2;
-        }
-        
-        #substituir:hover {
-            background: #0b7dda;
-        }
-        
-        #resetar {
-            background: #ff9800;
-            color: white;
-            flex: 1;
-        }
-        
-        #resetar:hover {
-            background: #e68900;
-        }
-        
-        .botoes-acao {
-            display: flex;
-            gap: 5px;
+            background: #219a52;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(39, 174, 96, 0.3);
         }
         
         .controles {
-            margin: 10px 0;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #3498db;
         }
         
-        label {
-            display: block;
-            margin: 5px 0;
+        .opcao {
+            display: flex;
+            align-items: center;
+            margin: 8px 0;
+            padding: 5px 0;
+        }
+        
+        .opcao input[type="checkbox"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+            accent-color: #3498db;
+        }
+        
+        .opcao label {
             font-size: 14px;
+            color: #2c3e50;
+            cursor: pointer;
+        }
+        
+        .botoes {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .btn-principal {
+            flex: 2;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-principal:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(52, 152, 219, 0.3);
+        }
+        
+        .btn-secundario {
+            flex: 1;
+            background: #e67e22;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secundario:hover {
+            background: #d35400;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(230, 126, 34, 0.3);
         }
         
         .salvar-container {
-            margin-top: 10px;
-            padding-top: 10px;
-            border-top: 1px solid #eee;
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border: 1px solid #ffeaa7;
+        }
+        
+        .salvar-container h4 {
+            margin: 0 0 10px 0;
+            color: #856404;
+            font-size: 14px;
+            text-align: center;
+        }
+        
+        .botoes-salvar {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-salvar {
+            flex: 1;
+            background: #9b59b6;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-salvar:hover {
+            background: #8e44ad;
+            transform: translateY(-1px);
+        }
+        
+        .btn-carregar {
+            flex: 1;
+            background: #1abc9c;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-carregar:hover {
+            background: #16a085;
+            transform: translateY(-1px);
+        }
+        
+        .status {
+            text-align: center;
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-top: 15px;
+            padding: 8px;
+            background: #ecf0f1;
+            border-radius: 6px;
+        }
+        
+        #regrasContainer:empty::before {
+            content: "Nenhuma regra adicionada. Clique no botão acima para começar.";
+            display: block;
+            text-align: center;
+            color: #bdc3c7;
+            font-style: italic;
+            padding: 30px;
+            background: #fafafa;
+            border-radius: 8px;
+            border: 2px dashed #ecf0f1;
+        }
+        
+        .contador-regras {
+            background: #3498db;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            margin-left: 8px;
         }
     </style>
 </head>
 <body>
-    <div class="header">
-        <h3>🔄 Substituidor Universal</h3>
-        <p>Substitua qualquer texto, número ou caractere</p>
-    </div>
-
-    <div class="controles">
-        <label>
-            <input type="checkbox" id="substituirInputs" checked>
-            Substituir em campos de input
-        </label>
-        <label>
-            <input type="checkbox" id="substituirPlaceholders" checked>
-            Substituir em placeholders
-        </label>
-        <label>
-            <input type="checkbox" id="substituirAtributos" checked>
-            Substituir em atributos (title, alt, etc)
-        </label>
-    </div>
-
-    <div id="regrasContainer">
-        <!-- Regras serão adicionadas aqui dinamicamente -->
-    </div>
-
-    <button id="adicionarRegra">➕ Adicionar Nova Regra</button>
-
-    <div class="botoes">
-        <div class="botoes-acao">
-            <button id="substituir">🎯 Aplicar Substituições</button>
-            <button id="resetar">🔄 Resetar</button>
+    <div class="container">
+        <div class="header">
+            <h3>🔄 Substituidor Persistente <span id="contadorRegras" class="contador-regras">0</span></h3>
+            <p>As substituições se mantêm mesmo após recarregar a página!</p>
         </div>
-    </div>
 
-    <div class="salvar-container">
-        <button id="salvarRegras">💾 Salvar Regras</button>
-        <button id="carregarRegras">📂 Carregar Regras</button>
+        <div class="controles">
+            <div class="opcao">
+                <input type="checkbox" id="substituirInputs" checked>
+                <label for="substituirInputs">📝 Substituir em campos de input e textarea</label>
+            </div>
+            <div class="opcao">
+                <input type="checkbox" id="substituirPlaceholders" checked>
+                <label for="substituirPlaceholders">🏷️ Substituir em placeholders</label>
+            </div>
+            <div class="opcao">
+                <input type="checkbox" id="substituirAtributos" checked>
+                <label for="substituirAtributos">🔧 Substituir em atributos (title, alt, etc)</label>
+            </div>
+        </div>
+
+        <div id="regrasContainer">
+            <!-- Regras serão adicionadas aqui dinamicamente -->
+        </div>
+
+        <button id="adicionarRegra">➕ Adicionar Nova Regra de Substituição</button>
+
+        <div class="botoes">
+            <button id="substituir" class="btn-principal">🎯 Aplicar Substituições Persistentes</button>
+            <button id="resetar" class="btn-secundario">🔄 Resetar Página</button>
+        </div>
+
+        <div class="salvar-container">
+            <h4>💾 Gerenciar Configurações</h4>
+            <div class="botoes-salvar">
+                <button id="salvarRegras" class="btn-salvar">💾 Salvar Regras</button>
+                <button id="carregarRegras" class="btn-carregar">📂 Carregar Regras</button>
+            </div>
+        </div>
+
+        <div class="status" id="status">
+            Pronto para usar! Adicione suas regras de substituição.
+        </div>
     </div>
 
     <script src="popup.js"></script>
