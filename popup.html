@@ -6,7 +6,7 @@
     <title>Substituidor Persistente</title>
     <style>
         body {
-            width: 450px;
+            width: 500px; /* Largura aumentada */
             padding: 20px;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: #f5f5f5;
@@ -48,6 +48,7 @@
             border-radius: 8px;
             background: #fafafa;
             transition: all 0.3s ease;
+            gap: 10px; /* Espaço entre elementos */
         }
         
         .regra:hover {
@@ -69,6 +70,7 @@
             border-radius: 6px;
             font-size: 14px;
             transition: border-color 0.3s ease;
+            min-width: 80px; /* Largura mínima */
         }
         
         .regra input:focus {
@@ -85,6 +87,8 @@
             color: #7f8c8d;
             font-weight: bold;
             font-size: 16px;
+            min-width: 20px;
+            text-align: center;
         }
         
         .btn-remover {
@@ -92,11 +96,15 @@
             color: white;
             border: none;
             border-radius: 6px;
-            padding: 6px 12px;
+            padding: 8px 12px;
             cursor: pointer;
-            margin-left: 10px;
             transition: all 0.3s ease;
-            font-size: 12px;
+            font-size: 14px;
+            min-width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
         
         .btn-remover:hover {
@@ -260,7 +268,7 @@
         }
         
         #regrasContainer:empty::before {
-            content: "Nenhuma regra adicionada. Clique no botão acima para começar.";
+            content: "Nenhuma regra adicionada. Clique em 'Adicionar Nova Regra' para começar.";
             display: block;
             text-align: center;
             color: #bdc3c7;
@@ -304,7 +312,7 @@
         </div>
 
         <div id="regrasContainer">
-            <!-- Regras serão adicionadas aqui dinamicamente -->
+            <!-- Regras serão adicionadas aqui -->
         </div>
 
         <button id="adicionarRegra">➕ Adicionar Nova Regra de Substituição</button>
